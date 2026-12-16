@@ -6,11 +6,25 @@ Kanishka Narayan, Global Change Research Institute, Pacific Northwest National L
 
 Evan Margiotta, Global Change Research Institute, Pacific Northwest National laboratory
 
+Roan Chadsey, Global Change Research Institute, Pacific Northwest National laboratory
+
 ## Latest Version:
 
 * All post-version2 conceptual DOI: http://doi.org/10.5281/zenodo.2584034; this points to the latest release
 
 ## Version History
+* **Version 3.3:** December 2026; DOI: TBD
+	* Extends land allocation outputs to year 2025
+		* Updated HYDE land use data to v3.5 through 2025
+		* Updated FAO statistics data through year 2021
+			* Moirai recalibration of crop harvested area and production to FAO year up to 2019 (due to the 5-year averaging window)
+		* Updated consumer price index data through year 2021
+			* Moirai recalibration of output USD year up to 2021
+	* Adds new data for irrigated versus rainfed crop area
+		* Both sets of data are output separately:
+			* Current/previous data: MIRCA2000, https://www.uni-frankfurt.de/45218031/data_download/
+			* New data: MapSPAM, 2000 and 2020, https://www.mapspam.info
+	* New MapSPAM diagnostics
 * **Version 3.2:** May 2025; DOI: http://doi.org/10.5281/zenodo.4688447
 	* Adds distinct, spatially-explicit carbon data for managed land types (cropland, urban land, pasture)
 		* This further improves carbon density estimates
@@ -138,10 +152,10 @@ These data are now available at [http://www.earthstat.org/data-download/](http:/
 These data are available at [https://www.uni-frankfurt.de/45218031/data_download/](https://www.uni-frankfurt.de/45218031/data_download/). The specific data are labeled “Annual harvested area grids for 26 irrigated and rainfed crop classes.” Login as a guest, and put all of the 5 arcmin individual crop files (ANNUAL_AREA_HARVESTED_IRC_CROP#_HA.ASC.gz and ANNUAL_AREA_HARVESTED_RFC_CROP#_HA.ASC.gz) into a single directory, gunzip them (use `gunzip -k` if you want to retain the gzipped files), then set this directory in the Moirai LDS input file. The Moirai LDS will NOT automatically unzip these files (because the included files are already unzipped). A metadata file is included for reference, and the corresponding journal article is also available. Please also cite the MIRCA journal article when using Moirai: PORTMANN, F. T., SIEBERT, S. & DÖLL, P. 2010. MIRCA2000—Global monthly irrigated and rainfed crop areas around the year 2000: A new high-resolution data set for agricultural and hydrological modeling. Global Biogeochemical Cycles, 24, GB1011, doi: 10.1029/2008GB003435. Units are hectares.
 
 ### MapSPAM 2000 and 2020 crop irrigated and rainfed harvested area data
-These data are available at [https://www.mapspam.info/](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SWPENT). Download the geotiff files and convert to .envi format. Set NAflag = 0 to avoid large negative value errors in moirai. Upload only the .envi files (no .hdr files needed) to moirai under the folder structure /indata/mapSPAM/<mapSPAM-year>/spam_global_<variable>_<crop>_<A/I/R>.envi where <variable> is A (area), H (harvested area), Y (yield), or P (productivity), <crop> is the 4 letter crop index as defined in indata/mapspam_crops.csv and <A/I/R> indicates all area, irrigated area, or rainfed area.
+These data are available at [https://www.mapspam.info/](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/SWPENT). Download the geotiff files and convert to .envi format. Set NAflag = 0 to avoid large negative value errors in moirai. Upload only the .envi files (no .hdr files needed) to moirai under the folder structure /indata/mapSPAM/<mapSPAM-year>/spam_global_<variable>_<crop>_<A/I/R>.envi where <variable> is A (area), H (harvested area), Y (yield), or P (productivity), <crop> is the 4 letter crop index as defined in indata/mapspam_crops.csv and <A/I/R> indicates all area, irrigated area, or rainfed area. Note that only harvested area data are currently used in Moirai.
 
-### HYDE 3.2.000 baseline land use data
-These data are available at [ftp://ftp.pbl.nl/hyde/hyde3.2/2017_beta_release/](ftp://ftp.pbl.nl/hyde/hyde3.2/2017_beta_release/). Only 1700-2016 baseline land use data are included here, and the Moirai LDS works only with "AD" era years (the "BC" era years are not supported). Note that there is a newer version (3.2.1) of these data available at [ftp://ftp.pbl.nl/hyde/hyde3.2/](ftp://ftp.pbl.nl/hyde/hyde3.2/), which can also be used as input to the Moirai LDS, but we include 3.2.000 here because it is the same version used to generate the included ISAM land cover data (see below). Put all of the zipped files in a single directory, then set this directory in the Moirai LDS input file. The Moirai LDS will automatically unzip these files. The corresponding README file is included for reference. Please cite these data when using Moirai: Klein-Goldewijk, K., Beusen, A., Doelman, J. & Stehfest, E. 2017. Anthropogenic land use estimates for the Holocene – HYDE 3.2. Earth Syst. Sci. Data, 9, 927-953. Units are square kilometers.
+### HYDE 3.5 baseline land use data
+These data are available at [https://public.yoda.uu.nl/geo/UU01/F45D44.html](https://public.yoda.uu.nl/geo/UU01/F45D44.html). Only 1700-2025 baseline land use data are included here, and the Moirai LDS works only with "AD" era years (the "BC" era years are not supported). Note that version 3.2.000 [https://public.yoda.uu.nl/geo/UU01/CV85GB.html](https://public.yoda.uu.nl/geo/UU01/CV85GB.html) was used to generate the included ISAM land cover data (see below). Put all of the zipped files in a single directory, then set this directory in the Moirai LDS input file. The Moirai LDS will automatically unzip these files. The corresponding README file is included for reference. Please cite these data when using Moirai: Klein-Goldewijk, K., Beusen, A., Doelman, J. & Stehfest, E. 2017. Anthropogenic land use estimates for the Holocene – HYDE 3.2. Earth Syst. Sci. Data, 9, 927-953. Units are square kilometers.
 
 ### ISAM land cover data
 These data have been generated specifically for the Moirai LDS and are based on the HYDE 3.2.000 baseline data. The full dataset is available at [http://climate.atmos.uiuc.edu/atuljain/availabledata.html](http://climate.atmos.uiuc.edu/atuljain/availabledata.html), and previous versions of these data with associated documentation are available at [https://www.atmos.illinois.edu/~meiyapp2/datasets.htm](https://www.atmos.illinois.edu/~meiyapp2/datasets.htm). Only the years corresponding to the HYDE 3.2 years (from 1800-2016) are included here.  Put all of the gzipped files in a single directory, then set this directory in the Moirai LDS input file. The Moirai LDS will automatically gunzip the files and retain the gzipped files. A data document for the public version is included for reference. Please also cite these data and the forthcoming ISAM data paper when using Moirai. Units are fraction of grid cell for land cover, and square meters for grid cell area.
@@ -206,9 +220,9 @@ The Moirai LDS input file specifies the input and output paths, the file names o
 * carbon_enabled: Set to 1 to process carbon by land type in moirai. Setting to 0 only produces land type outputs.
 
 ### data years for recalibration
-* out_year_prod_ha_lr: output year for crop production, harvest area, and land rent; 0 = no recalibration (retain circa 2000 sage source data); (valid recalibration years 1995 - 2014 based on the FAO inputs specified below)
+* out_year_prod_ha_lr: output year for crop production, harvest area, and land rent; 0 = no recalibration (retain circa 2000 sage source data); (valid recalibration years 1995 - 2019 based on the FAO inputs specified below)
 * in_year_sage_crops: input year of the 175 crop harvest area and yield data
-* out_year_usd: the output US dollar value year for land rent (valid years 1970 - 2017 based on the cpi input specified below)
+* out_year_usd: the output US dollar value year for land rent (valid years 1970 - 2021 based on the cpi input specified below)
 * in_year_lr_usd: the US dollar value year for the input land rent data
 
 ### year to write output land use/cover rasters (outputs only if year is processed)
@@ -240,7 +254,7 @@ The Moirai LDS input file specifies the input and output paths, the file names o
   * The SAGE land area data are used in conjunction with other data sets that utilize the SAGE data, such as the SAGE crop data, the MIRCA2000 data, and the water footprint data
   * These data are also included in the SAGE cropland datasets
 * **HYDE land area**: available land area within grid cell in km^2, with valid data only in cells that are not completely ocean. As such, these data constitute the effective land mask for HYDE data. The HYDE land area data are the bases for land type area calculations and are considered as the working grid land area data
-  * Default data are based on the HYDE 3.2.000 data described above, with data added to include Greenland and several arctic islands that have been added based on the SAGE land fraction and potential vegetation data (`hyde_area_plus.bil`). The original data do not include major glacier area in the available land area, so HYDE zero-area land cells that are classified as “Polar Desert/Rock/Ice” and have non-zero land area in the SAGE potential vegetation and land fraction data sets are set to the SAGE land area. Additionally, all Greenland cells (including those with non-zero HYDE land area) have been set so that the land area equals the entire grid cell area, in order to capture the coastal SAGE land ice area (only 141828 km2 of additional area is added by this method over the general method where HYDE non-zero land area cells retain their land area values, so capturing the partial land ice cells is worth potential overestimation of coastal ice-free land)
+  * Default data are based on the HYDE 3.5 data described above, with data added to include Greenland and several arctic islands that have been added based on the SAGE land fraction and potential vegetation data (`hyde_area_plus.bil`). The original data do not include major glacier area in the available land area, so HYDE zero-area land cells that are classified as “Polar Desert/Rock/Ice” and have non-zero land area in the SAGE potential vegetation and land fraction data sets are set to the SAGE land area. Additionally, all Greenland cells (including those with non-zero HYDE land area) have been set so that the land area equals the entire grid cell area, in order to capture the coastal SAGE land ice area (only 141828 km2 of additional area is added by this method over the general method where HYDE non-zero land area cells retain their land area values, so capturing the partial land ice cells is worth potential overestimation of coastal ice-free land)
   * Alternatively, the user can select the original HYDE 3.2.000 land area data (`land_area_hyde.bil`)
 * **GLU thematic map**: integer codes representing the coverage of the output GLUs, with valid data only in cells determined to be part of a GLU. The GLUs can be arbitrarily defined by the user, and are enumerated starting at 1
   * Default data are the 235 water basins used by the GCAM water module (`Global235_CLM_5arcmin.bil`). There is a corresponding csv file that maps the integer values to basin names. A shapefile of these data is available in `…/moirai/ancillary/shp/shp/` (once shp.zip is unzipped)
@@ -287,11 +301,11 @@ The Moirai LDS input file specifies the input and output paths, the file names o
 * **Mapping list of HYDE 3.2.000 names to integer codes** (`hyde32_lu.csv`): Assigns integer codes to HYDE 3.2.000 land use types
 * **Mapping list of ISAM land cover types to SAGE land cover types** (`isam_2_sage_hyde_mapping.csv`): Maps ISAM land cover types to SAGE land cover and HYDE land use
 * **Mapping list of SAGE crops to FAO crops and GTAP use sectors** (`SAGE_gtap_fao_crop2use.csv`): Maps the 175 sage crops to GTAP use sectors and FAO crops. The fourth column (gtap_crop_name) is the crop label used by Moirai LDS and GCAM. See `SAGE_gtap_fao_crop2use_readme.txt` for additional details
-* **FAO production data** (`FAO_production_1993_2021.csv`): FAO production data used in land rent calculations. This is also a source for recalibration to a different year. Format and years must match FAO_ag_ yield, HA, and prodprice files. FAO Downloaded July 2018 from `www.fao.org/faostat/`
-* **FAO yield data** (`FAO_yield_1993_2021.csv`): Source of FAO yield data for diagnostics. Format and years must match FAO_ag_ prod, HA, and prodprice files. Downloaded July 2018 from `www.fao.org/faostat/`
-* **FAO harvested area data** (`FAO_harvarea_1993_2021.csv`): Source of FAO harvested area data for recalibration to a different year. Format and years must match FAO_ag_ yield, prod, and prodprice files. Downloaded July 2018 from `www.fao.org/faostat/`
-* **FAO price data** (`FAO_producerprice_1993_2021.csv`): FAO price data used in land rent calculations. Format and years must match FAO_ag_ yield, HA, and prod files. Currency year is equal to data year. Downloaded July 2018 from `www.fao.org/faostat/`
-* **Consumer price index table** (`cpi_all_1970_2017_bls_june2018_annual.csv`): Consumer price index table to convert from one US dollar year to another. Downloaded from `https://www.bls.gov/cpi/ June 2018`
+* **FAO production data** (`FAO_production_1993_2021.csv`): FAO production data used in land rent calculations. This is also a source for recalibration to a different year. Format and years must match FAO_ag_ yield, HA, and prodprice files. FAO Downloaded July 2018 2025 from `www.fao.org/faostat/`
+* **FAO yield data** (`FAO_yield_1993_2021.csv`): Source of FAO yield data for diagnostics. Format and years must match FAO_ag_ prod, HA, and prodprice files. Downloaded July 2018 2025 from `www.fao.org/faostat/`
+* **FAO harvested area data** (`FAO_harvarea_1993_2021.csv`): Source of FAO harvested area data for recalibration to a different year. Format and years must match FAO_ag_ yield, prod, and prodprice files. Downloaded July 2018 2025 from `www.fao.org/faostat/`
+* **FAO price data** (`FAO_producerprice_1993_2021.csv`): FAO price data used in land rent calculations. Format and years must match FAO_ag_ yield, HA, and prod files. Currency year is equal to data year. Downloaded July 2018 2025 from `www.fao.org/faostat/`
+* **Consumer price index table** (`cpi_all_urb_con_1970_2021_bls_cuur_nov2026_annual.csv`): Consumer price index table to convert from one US dollar year to another. Downloaded from `https://www.bls.gov/cpi/ November 2026`
 
 
 ### Output file names (filename without path)

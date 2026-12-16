@@ -30,7 +30,7 @@
 ./indata/mapSPAM/										# mapspampath: path to mapSPAM files
 ./indata/WaterFootprint/Report47-App-IV-RasterMaps/   	# wfpath: path to water footprint files
 ./example_outputs/basins235/aglu-data/moirai/     		# ldsdestpath: destination path for the gcam data system input files
-./example_outputs/basins235/aglu-data/mappings/    		# mapdestpath: destination path for the gcam data system mapping files
+./exmaple_outputs/basins235/aglu-data/mappings/    		# mapdestpath: destination path for the gcam data system mapping files
 
 # input raster file names (without path)
 hyde_cell_plus.bil          			# cell_area_fname: HYDE total area of each grid cell (km^2) (spherical earth)
@@ -138,7 +138,7 @@ FAO_production_1993_2021.csv			# production_fao_fname: FAO production data
 FAO_yield_1993_2021.csv				# yield_fao_fname: FAO yield data
 FAO_harvarea_1993_2021.csv			# harvestarea_fao_fname: FAO harvest area data
 FAO_producerprice_1993_2021.csv			# prodprice_fao_fname: FA0 production price data (currency year is equal to data year)
-cpi_all_1970_2017_bls_june2018_annual.csv	# convert_usd_fname: consumer price index table to convert from one US dollar year to another
+cpi_all_urb_con_1970_2021_bls_cuur_nov2026_annual.csv	# convert_usd_fname: consumer price index table to convert from one US dollar year to another
 
 # output file names (without path)
 moirai_log_basins235.txt        		# lds_logname: log file name for runtime output

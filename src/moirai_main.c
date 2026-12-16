@@ -300,11 +300,13 @@ soil carbon (soil only for a depth of 0-30 cms)
 
 int main(int argc, const char * argv[]) {
     
-    int i, j, k,l;
+    int i, j, k, l, need_year;
     int array_cells =3;
 	char fname[MAXCHAR];		// used to open files
 	args_struct in_args;		// data structure for holding the control input file info
 	rinfo_struct raster_info;	// data structure for storing raster input file specific info
+    float temp_flt;
+    double temp_dbl;
     
     char mkoutputpathcmd[MAXCHAR]; // used to create the output path
 	
@@ -372,9 +374,29 @@ int main(int argc, const char * argv[]) {
 	fprintf(fplog, "\nFor more detailed information regarding alignment of various input data set the diagnostics flag to 1 in the input file\n");
    
 	// Check if carbon enabled
-   if (in_args.carbon_enabled) {
-      fprintf(fplog, "\nCarbon calculations are enabled\n");
-   }
+    if (in_args.carbon_enabled) {
+        fprintf(fplog, "\nCarbon calculations are enabled\n");
+    }
+    
+    // Check that output recalibration year is valid (no need to check for the SAGE year)
+    // There needs to be data beyond this year because there is an averaging period
+    if (in_args.out_year_prod_ha_lr != 0) {
+        temp_flt = (float) modf(RECALIB_AVG_PERIOD / 2, &temp_dbl);
+        need_year = in_args.out_year_prod_ha_lr + (int) temp_dbl;
+        if (need_year > FAO_END_YEAR) {
+            fprintf(fplog, "\nError: Invalid recalibration year %i\n", in_args.out_year_prod_ha_lr);
+            fprintf(fplog, "\nSet out_year_prod_ha_lr year to <= %i\n", FAO_END_YEAR - (int) temp_dbl);
+            return ERROR_IND;
+        }
+    }
+    
+    // Check that the output dollar year is valid
+    // Assume that the last cpi year matches the last fao year
+    if (in_args.out_year_usd > FAO_END_YEAR) {
+        fprintf(fplog, "\nError: Invalid USD calibration year %i\n", in_args.out_year_usd);
+        fprintf(fplog, "\nSet out_year_usd year to <= %i\n", FAO_END_YEAR);
+        return ERROR_IND;
+    }
 	
     /*
     // just hold this diagnostic code
